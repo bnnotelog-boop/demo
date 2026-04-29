@@ -1,0 +1,35 @@
+spring: 
+  application: 
+    name: demo 
+  datasource: 
+    # driver-class-name: oracle.jdbc.OracleDriver 
+    # 1. 드라이버를 DriverSpy로 교체
+    driver-class-name: net.sf.log4jdbc.sql.jdbcapi.DriverSpy 
+    # 2. URL 중간에 log4jdbc 삽입
+    url: "jdbc:log4jdbc:oracle:thin:@localhost:1521/FREEPDB1" 
+#    username: SYSTEM 
+#    password: password123 
+    username: spring_dev 
+    password: password123 
+
+mybatis: 
+  mapper-locations: classpath:mapper/**/*.xml # 2. 매퍼 파일 위치
+  configuration: 
+    map-underscore-to-camel-case: true # 3. 세부 설정 (configuration 아래에 위치)
+    # 파라미터가 null일 때 기본적으로 처리할 타입을 설정
+    # Oracle의 경우 NULL로 설정하면 jdbcType을 일일이 안 적어도 됩니다!
+    jdbc-type-for-null: "NULL" 
+  type-aliases-package: com.example.demo.dto # 1. DTO 패키지 경로 (mybatis의 바로 아래 자식)
+server: 
+  port: 8081 
+
+logging: 
+  level: 
+    root: info 
+    # 3. log4jdbc 상세 로그 설정
+    jdbc: 
+      sqlonly: info    # 실제 실행된 SQL문 출력
+      sqltiming: info  # SQL 실행 시간 출력
+      audit: error     # ResultSet 제외한 모든 JDBC 호출 로그 (너무 많으니 error로 설정)
+      resultset: error # ResultSet 관련 로그 (끄는 것 권장)
+      connection: error # 커넥션 연결/종료 로그

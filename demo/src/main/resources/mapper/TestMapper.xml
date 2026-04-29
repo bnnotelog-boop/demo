@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace에는 아까 만든 자바 인터페이스의 정확한 경로를 적어줍니다 -->
+<mapper namespace="com.example.demo.TestMapper">
+
+    <!-- id는 인터페이스의 메서드 이름과 똑같이! -->
+    <select id="getOracleTime" resultType="string">
+        SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS currentTime 
+        FROM DUAL
+    </select>
+
+</mapper>

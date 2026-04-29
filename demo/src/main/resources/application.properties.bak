@@ -1,0 +1,26 @@
+spring.application.name=demo
+# 1. 오라클 DB 연결 설정 (과거의 DataSource XML 셋팅을 이거 4줄이 다 해줍니다!)
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver
+# spring.datasource.url=jdbc:oracle:thin:@192.168.219.109:1521/XE
+# spring.datasource.username=spring_dev
+# spring.datasource.password=1234
+# spring.datasource.username=system
+# spring.datasource.password=5423
+
+# Docker 버전 설정
+# localhost:1521 뒤에 /FREEPDB1(서비스네임)을 붙이는 것이 정석입니다.
+spring.datasource.url=jdbc:oracle:thin:@localhost:1521/FREEPDB1
+spring.datasource.username=SYSTEM
+spring.datasource.password=password123
+
+# 2. MyBatis 쿼리(XML) 파일들이 모여있을 위치 지정
+mybatis.mapper-locations=classpath:mapper/**/*.xml
+# 톰캣 서버 포트를 8080에서 8081로 변경!
+server.port=8081
+
+# DB의 스네이크_케이스 컬럼을 자바의 카멜케이스 변수로 자동 변환!
+mybatis.configuration.map-underscore-to-camel-case=true
+
+# MyBatis가 DTO들을 찾을 수 있도록 패키지 경로를 등록합니다.
+# 이렇게 하면 XML에서 "BoardDTO"라고만 써도 알아먹습니다.
+mybatis.type-aliases-package=com.example.demo.dto
